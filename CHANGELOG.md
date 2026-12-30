@@ -1,6 +1,49 @@
-# Release notes for project onezone-pkg
+Release notes for project onezone-pkg
+=====================================
 
-## CHANGELOG
+CHANGELOG
+---------
+
+### 26.0-beta.1
+
+-   **VFS-14030** Fixed: an S3 storage region shorter than 5 characters,
+    an empty one included, could crash the Oneprovider node; adding or
+    modifying a storage now refuses such a region.
+-   **VFS-14014** Web GUI: Showing some first and last characters in
+    secret token preview to facilitate token distinction.
+-   **VFS-14013** Web GUI: Updated help text for S3 storage backend
+    configuration.
+-   **VFS-14005** Web GUI: Fixed partially hidden tokens sidebar context
+    menu.
+-   **VFS-13869** Changed Onepanel's REST API to answer a refused
+    storage modification with 400 instead of 200 with
+    `verificationPassed: false`, which now marks only a failed storage
+    test, and a modification or removal of a nonexistent storage with
+    404 instead of 500. Also fixed: storages accepted with credentials
+    that make them unusable, or with an external LUMA feed without a
+    URL; a node crash on adding an NFS storage with its version set;
+    numeric QoS parameters saved as strings by a modification (re-save
+    them on storages modified in 25.2); XRootD storages with `pwd`
+    credentials refused; OAuth2 authentication of WebDAV and HTTP
+    storages created before 25.2; LUMA DB mappings lost on a
+    modification; the API key of an external LUMA feed written to the
+    log.
+-   **VFS-13844** Web GUI: Showing a warning message about unsafe
+    changes in storage backend parameters on modify.
+-   **VFS-13669** Web GUI: Expanded theme customization options,
+    including styles for links, input fields, tabs, and switches.
+-   **VFS-12861** REST API: every error now returns the HTTP status and
+    the POSIX error code of its class, such as 409 for a request that
+    the state of the system doesn't allow, and POSIX errors return the
+    status that matches their errno instead of 400; an error may carry a
+    `hint`. A client that relied on a status code or a description must
+    recognize errors by their `id` and `errno`. Oneclient receives the
+    POSIX error codes that storages report instead of EAGAIN or a
+    timeout.
+-   **VFS-12605** Changed the time of an error, ctx.timestamp, from a
+    number of milliseconds to ISO 8601 text, such as
+    "2026-11-12T15:31:13.482Z"; a client that reads it must parse the
+    text.
 
 ### 25.2
 
